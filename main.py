@@ -68,8 +68,8 @@ _IMAGE_B64 = (
 
 def _check_jpeg_1024(image):
     """Fail loudly if the embedded picture is not a 1024x1024 JPEG."""
-    if len(image) > 1048576 or image[:2] != b"\xff\xd8":
-        raise ValueError("embedded image is not a JPEG within 1 MiB")
+    if len(image) > 1048576 or image[:2] != b"\xff\xd8" or image[-2:] != b"\xff\xd9":
+        raise ValueError("embedded image is not a whole JPEG within 1 MiB")
     i = 2
     while i + 9 < len(image):
         if image[i] != 0xFF:
